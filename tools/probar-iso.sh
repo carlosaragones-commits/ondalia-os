@@ -14,8 +14,9 @@ mkdir -p "$OUT"
 TMP=$(mktemp -d)
 trap 'kill "$(cat "$TMP/qemu.pid" 2>/dev/null)" 2>/dev/null || true; rm -rf "$TMP"' EXIT
 
-CODE=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -n1)
-VARS=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd 2>/dev/null | head -n1)
+CODE=""; VARS=""
+for f in /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd; do [[ -f $f ]] && { CODE=$f; break; }; done
+for f in /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd; do [[ -f $f ]] && { VARS=$f; break; }; done
 [[ -n $CODE && -n $VARS ]] || { echo "No se encuentra el firmware UEFI (paquete ovmf)"; exit 1; }
 cp "$VARS" "$TMP/vars.fd"
 qemu-img create -q -f qcow2 "$TMP/disco.qcow2" 40G
@@ -58,7 +59,7 @@ montage "$OUT"/[0-9]*.png -tile 6x -geometry 320x180+4+4 -background '#0F1B2A' "
 
 # Comprobación sencilla: la última captura debe tener contenido (un escritorio
 # tiene miles de colores; una pantalla negra o una consola, muy pocos).
-ULTIMA=$(ls "$OUT"/[0-9]*.png | sort | tail -n1)
+ULTIMA=$(find "$OUT" -maxdepth 1 -name '[0-9]*.png' | sort | tail -n1)
 COLORES=$(convert "$ULTIMA" -format '%k' info:)
 echo "Última captura: $(basename "$ULTIMA") con $COLORES colores distintos"
 if ((COLORES < 400)); then

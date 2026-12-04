@@ -40,7 +40,10 @@ jobs:
           ls -l /dev/kvm || echo "Sin KVM: la prueba irá mucho más lenta"
 
       - name: Arrancar la ISO y hacer capturas
-        run: sudo tools/probar-iso.sh "$(ls iso/*.iso | head -n1)" capturas 480
+        run: |
+          ISO=$(find iso -name '*.iso' | head -n1)
+          echo "ISO: $ISO"
+          sudo tools/probar-iso.sh "$ISO" capturas 480
 
       - name: Subir las capturas
         if: always()
