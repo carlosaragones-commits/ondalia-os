@@ -52,7 +52,7 @@ jobs:
           name: ondalia-iso
           path: out/*
           compression-level: 0
-          retention-days: 14
+          retention-days: 30
 
       # GitHub no admite archivos de más de 2 GB en una "release", así que la
       # ISO se publica partida en trozos; INSTRUCCIONES.txt explica cómo unirlos.
