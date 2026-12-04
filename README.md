@@ -43,7 +43,7 @@ La ISO queda en `out/`. Variables útiles: `VERSION=0.2`, `KEEP_WORK=1` (conserv
 
 ## Cómo probarla
 
-**Prueba automática:** después de cada compilación correcta, el workflow *Probar ISO en máquina virtual* arranca la ISO en QEMU y guarda capturas de pantalla del arranque en el artefacto **capturas-arranque** (`resumen.png` las reúne todas). Si la sesión en vivo no llega a mostrar el escritorio, la prueba sale en rojo.
+**Prueba automática:** después de cada compilación correcta, el workflow *Probar ISO en máquina virtual* arranca la ISO en QEMU y guarda capturas de pantalla del arranque en el artefacto **capturas-arranque** (`resumen.png` las reúne todas) y en la rama [capturas](https://github.com/carlosaragones-commits/ondalia-os/tree/capturas), que se ve directamente en GitHub. Si la sesión en vivo no llega a mostrar el escritorio, la prueba sale en rojo.
 
 **En VirtualBox:** crea una máquina "Ubuntu (64-bit)" con 4 GB de RAM, 2 núcleos y 40 GB de disco; en *Sistema → Placa base* activa **EFI**; en *Pantalla* sube la memoria de vídeo a 128 MB y activa la aceleración 3D. Monta la ISO y arranca.
 

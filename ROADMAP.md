@@ -7,6 +7,11 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 | Fecha | Versión | Dónde | Problema | Estado |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | Aparecen dos iconos "Instalar Ondalia OS" en el escritorio | Pendiente |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | En el escritorio quedan los iconos de Kubuntu "HOW-TO Guides" y otro enlace web | Pendiente |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Primer inicio | Se abre el "Centro de bienvenida" de KDE con su mascota Konqi, no uno de Ondalia | Pendiente |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Dock | El tercer icono (LibreOffice) sale como un documento genérico | Pendiente |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | La pantalla se oscurece a los 5 minutos sin tocar nada | Pendiente |
 | 2026-11-20 | 0.1 (compilación 44700436087) | Sesión en vivo | Tras la pantalla de arranque queda una pantalla negra con el puntero y no llega al escritorio. Causa: el sustituto de la pantalla de Kubuntu no cerraba el kwin provisional | Hecho: ahora lo cierra, como hacía el original |
 | 2026-11-20 | 0.1 | Arranque en vivo | Se queda en la consola `(initramfs)`: al regenerar el initrd se pierde la orden `boot=casper` | Hecho: se añade `boot=casper` al menú de arranque |
 | 2026-11-20 | 0.1 | Sistema | Se presenta como "Kubuntu 26.04" | Hecho: os-release, lsb-release e issue dicen "Ondalia OS 0.1" |
@@ -19,6 +24,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 ## Próxima versión (0.2)
 
+- [x] Prueba automática: cada ISO se arranca en una máquina virtual y las capturas quedan en la rama [capturas](https://github.com/carlosaragones-commits/ondalia-os/tree/capturas)
 - [ ] Barra superior y dock algo translúcidos, con desenfoque del fondo
 - [x] Aspecto más moderno de Dolphin y del sistema: iconos Papirus con carpetas en verde azulado y estilo Klassy (pendiente de probar)
 - [x] LibreOffice con pestañas tipo cinta, iconos Colibre e integración con Plasma (pendiente de probar)
