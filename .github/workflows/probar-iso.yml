@@ -1,0 +1,51 @@
+name: Probar ISO en máquina virtual
+
+# Se ejecuta solo después de cada compilación correcta, o a mano indicando el
+# número de la compilación cuya ISO se quiere probar.
+on:
+  workflow_run:
+    workflows: ["Compilar ISO de Ondalia"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Número de la compilación (Actions → Compilar ISO → número en la URL)"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  probar:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Descargar el proyecto
+        uses: actions/checkout@v4
+
+      - name: Descargar la ISO compilada
+        uses: actions/download-artifact@v4
+        with:
+          name: ondalia-iso
+          path: iso
+          run-id: ${{ github.event.workflow_run.id || inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Instalar QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat imagemagick
+          ls -l /dev/kvm || echo "Sin KVM: la prueba irá mucho más lenta"
+
+      - name: Arrancar la ISO y hacer capturas
+        run: sudo tools/probar-iso.sh "$(ls iso/*.iso | head -n1)" capturas 480
+
+      - name: Subir las capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-arranque
+          path: capturas/
+          retention-days: 30
