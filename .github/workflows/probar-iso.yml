@@ -14,7 +14,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 jobs:
   probar:
@@ -54,3 +54,30 @@ jobs:
           name: capturas-arranque
           path: capturas/
           retention-days: 30
+
+      # Las capturas también se guardan en la rama "capturas" para verlas
+      # directamente en GitHub, también desde el móvil, sin descargar nada.
+      - name: Publicar capturas en la rama "capturas"
+        if: always()
+        run: |
+          [ -f capturas/resumen.png ] || exit 0
+          RUN="${{ github.event.workflow_run.id || inputs.run_id }}"
+          mkdir -p /tmp/pub && cp capturas/*.png /tmp/pub/
+          cd /tmp/pub
+          ULTIMA=$(ls [0-9]*.png | sort | tail -n1)
+          cat > README.md <<EOF
+          # Prueba de arranque de Ondalia OS
+
+          Compilación probada: [$RUN](https://github.com/${{ github.repository }}/actions/runs/$RUN) · $(date -u +'%Y-%m-%d %H:%M UTC')
+
+          ## Resumen (una captura cada 15 segundos)
+          ![Resumen](resumen.png)
+
+          ## Última captura
+          ![Última]($ULTIMA)
+          EOF
+          git init -q -b capturas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Capturas de la prueba de arranque ($RUN)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" capturas
