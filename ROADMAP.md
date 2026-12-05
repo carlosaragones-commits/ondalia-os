@@ -7,6 +7,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 | Fecha | Versión | Dónde | Problema | Estado |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 | 0.1 | LibreOffice | Sigue sin la interfaz de pestañas: el ajuste de Ondalia no se aplica | Pendiente |
 | 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | Aparecen dos iconos "Instalar Ondalia OS" en el escritorio | Pendiente |
 | 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | En el escritorio quedan los iconos de Kubuntu "HOW-TO Guides" y otro enlace web | Pendiente |
 | 2026-12-04 | 0.1 (prueba en QEMU) | Primer inicio | Se abre el "Centro de bienvenida" de KDE con su mascota Konqi, no uno de Ondalia | Pendiente |
@@ -24,11 +25,12 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 ## Próxima versión (0.2)
 
+- [ ] Nombres de las apps en menú, dock y buscador con el formato "Función (Programa)": descripción de KDE para todas y nombre propio para las principales (Explorador de archivos, Navegador, Editor de texto...)
 - [ ] Los iconos (Papirus) siguen sin convencer, sobre todo en Dolphin: buscar otro tema de iconos
 - [x] Prueba automática: cada ISO se arranca en una máquina virtual y las capturas quedan en la rama [capturas](https://github.com/carlosaragones-commits/ondalia-os/tree/capturas)
 - [ ] Barra superior y dock algo translúcidos, con desenfoque del fondo
 - [x] Aspecto más moderno de Dolphin y del sistema: iconos Papirus con carpetas en verde azulado y estilo Klassy (pendiente de probar)
-- [x] LibreOffice con pestañas tipo cinta, iconos Colibre e integración con Plasma (pendiente de probar)
+- [ ] LibreOffice con pestañas tipo cinta, iconos Colibre e integración con Plasma (las pestañas no se aplican; ver fallos)
 - [ ] Menú de arranque con aspecto de Ondalia: fondo azul, logo y tipografía con tildes (tema de GRUB)
 - [ ] Texto de ayuda del menú de arranque en español
 - [ ] Elegir siempre la versión más reciente de AutoFirma
@@ -50,6 +52,6 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 ## Decisiones pendientes
 
 - [ ] Correo: incluir Thunderbird o dejarlo en la tienda
-- [ ] Nombres en el menú: por función ("Navegador") o por programa ("Firefox")
+- [x] Nombres en el menú: decidido, combinación de función y programa, por ejemplo "Explorador de archivos (Dolphin)"
 - [ ] Modo oscuro automático según la hora
 - [ ] Antes de publicar: dominio, búsqueda en EUIPO para "Ondalia" y compatibilidad como funcionario
