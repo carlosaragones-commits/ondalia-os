@@ -121,6 +121,13 @@ render_branding() {
     install -m 0644 branding/logo-mono-light.svg "$pix/ondalia-logo-symbolic.svg"
     rsvg-convert -w 512 -h 512 branding/logo.svg -o "$pix/ondalia-logo.png"
 
+    # Logo para la pantalla de carga del escritorio (aspecto claro y oscuro).
+    local lnf
+    for lnf in org.ondalia.desktop org.ondalia.oscuro.desktop; do
+        install -D -m 0644 branding/logo-mono-light.svg \
+            "$OVERLAY/usr/share/plasma/look-and-feel/$lnf/contents/splash/images/ondalia-logo.svg"
+    done
+
     # Diapositivas del instalador
     local inst="$OVERLAY/usr/share/ondalia/instalador" svg
     mkdir -p "$inst"

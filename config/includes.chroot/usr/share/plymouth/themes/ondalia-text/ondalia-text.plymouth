@@ -1,0 +1,15 @@
+[Plymouth Theme]
+Name=Ondalia Text
+Description=Pantalla de arranque en modo texto de Ondalia OS
+ModuleName=ubuntu-text
+
+[ubuntu-text]
+title=Ondalia OS
+# Fondo
+black=0x001B3E
+# Título y mensajes
+white=0xFFFFFF
+# Puntos de progreso
+brown=0x00BCD4
+# Mensajes de estado (comprobación de disco)
+blue=0x4DD0E1

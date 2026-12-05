@@ -42,6 +42,11 @@ log "Tema de arranque"
 THEME=/usr/share/plymouth/themes/ondalia/ondalia.plymouth
 update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$THEME" 200
 update-alternatives --set default.plymouth "$THEME"
+# Versión en modo texto (se usa si la gráfica no está lista): Kubuntu la
+# rotulaba "Kubuntu 26.04".
+TEXT_THEME=/usr/share/plymouth/themes/ondalia-text/ondalia-text.plymouth
+update-alternatives --install /usr/share/plymouth/themes/text.plymouth text.plymouth "$TEXT_THEME" 200
+update-alternatives --set text.plymouth "$TEXT_THEME"
 
 # --- Pantalla de inicio de sesión (SDDM, tema Breeze con el fondo de Ondalia) ---
 if [[ -d /usr/share/sddm/themes/breeze ]]; then

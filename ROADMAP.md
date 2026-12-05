@@ -7,6 +7,8 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 | Fecha | Versión | Dónde | Problema | Estado |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 | 0.2 (prueba en QEMU) | Entrada al escritorio | Sale la pantalla de carga de KDE ("Plasma, creado por KDE") | Hecho: pantalla de carga propia con la ola |
+| 2026-12-05 | 0.2 (compilación) | Arranque | El tema de arranque en modo texto de Kubuntu decía "Kubuntu 26.04" | Hecho: tema de texto propio "Ondalia OS" |
 | 2026-12-05 | 0.1 (USB, PC real) | Rendimiento | La sesión en vivo desde el pen va lenta; falta saber si es por el USB o por drivers (comparar tras instalar en disco) | En parte: nueva opción "Probar Ondalia OS en memoria (más rápido)" en el menú de arranque; falta comparar tras instalar |
 | 2026-12-05 | 0.1 (USB, PC real) | Firefox | Webs como elpais.com y marca.com se ven con aspecto de fuentes antiguas. Probable causa: las fuentes de sustitución por defecto (DejaVu, Liberation) y el suavizado del texto. Idea: fuentes modernas por defecto (Inter, Noto), equivalentes de Georgia, Helvetica o Segoe UI, y mejor suavizado | Hecho: Inter y Noto por defecto, equivalentes de Arial, Helvetica, Georgia, Segoe UI y Times, y suavizado nítido |
 | 2026-12-05 | 0.1 | Arranque | Sigue apareciendo el texto "Kubuntu..." al arrancar (falta concretar en qué pantalla) | Hecho (a confirmar): el arranque se regenera después de cambiar el nombre; la prueba automática hace capturas cada 3 s para verlo |
