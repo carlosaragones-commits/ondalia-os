@@ -55,6 +55,9 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 - [ ] Asistente de bienvenida: "¿Vienes de Windows o de Mac?", modo claro u oscuro, apps recomendadas, Steam
 - [ ] Idea (inspirada en Zorin OS): que el asistente ofrezca varias distribuciones de escritorio con un clic, "como Windows" (barra abajo con menú de inicio), "como Mac" (la actual, con dock) y una propia de Ondalia, sin perder la identidad visual (ola, colores, coral) para no parecerse a elementary OS
+- [ ] Navegador en el asistente de bienvenida: preguntar qué navegador usa (Firefox, Chrome o Edge), instalarlo con un clic y ofrecer iniciar sesión para sincronizar favoritos, contraseñas e historial
+    - Que el DNIe y los certificados funcionen también en Chrome y Edge, no solo en Firefox
+    - Alternativa sin cuenta: importar favoritos desde un archivo HTML exportado en Windows (por ejemplo, desde un USB), con instrucciones para exportarlos antes de instalar
 - [ ] Nube integrada como en Windows: Escritorio, Documentos, Imágenes, etc. sincronizados con OneDrive o Google Drive
     - OneDrive: cliente de sincronización real (paquete onedrive) como servicio en segundo plano, y las carpetas del usuario apuntando a las de OneDrive, compatibles con la copia de seguridad de carpetas de Windows
     - Google Drive: sin cliente oficial para Linux; valorar rclone (bisync) o una opción de pago como Insync
