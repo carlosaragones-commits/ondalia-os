@@ -7,6 +7,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 | Fecha | Versión | Dónde | Problema | Estado |
 | --- | --- | --- | --- | --- |
+| 2026-12-05 | 0.1 | Arranque | Sigue apareciendo el texto "Kubuntu..." al arrancar (falta concretar en qué pantalla) | Pendiente |
 | 2026-12-05 | 0.1 | LibreOffice | Sigue sin la interfaz de pestañas: el ajuste de Ondalia no se aplica | Pendiente |
 | 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | Aparecen dos iconos "Instalar Ondalia OS" en el escritorio | Pendiente |
 | 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | En el escritorio quedan los iconos de Kubuntu "HOW-TO Guides" y otro enlace web | Pendiente |
