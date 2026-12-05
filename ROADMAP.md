@@ -41,6 +41,11 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 - [x] Texto de ayuda del menú de arranque en español
 - [x] Elegir siempre la versión más reciente de AutoFirma
 - [ ] Revisar todo lo que salga al probar la 0.1 en VirtualBox y en un PC real
+- [ ] AutoFirma más integrada y rápida:
+    - Instalar Java 21 (la versión que espera AutoFirma) y que solo AutoFirma la use, para quitar el aviso de versión
+    - Estilo de ventanas del sistema y texto suavizado solo para AutoFirma
+    - Ajustes de arranque de Java para que abra más rápido
+    - Antes: comprobar qué versión de Java pide AutoFirma 1.9 y cómo la busca
 
 ## Más adelante
 
