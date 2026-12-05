@@ -8,7 +8,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 | Fecha | Versión | Dónde | Problema | Estado |
 | --- | --- | --- | --- | --- |
 | 2026-12-05 | 0.1 (USB, PC real) | Rendimiento | La sesión en vivo desde el pen va lenta; falta saber si es por el USB o por drivers (comparar tras instalar en disco) | Pendiente |
-| 2026-12-05 | 0.1 (USB, PC real) | Firefox | Faltan fuentes en algunas páginas web (falta concretar cuáles) | Pendiente |
+| 2026-12-05 | 0.1 (USB, PC real) | Firefox | Webs como elpais.com y marca.com se ven con aspecto de fuentes antiguas. Probable causa: las fuentes de sustitución por defecto (DejaVu, Liberation) y el suavizado del texto. Idea: fuentes modernas por defecto (Inter, Noto), equivalentes de Georgia, Helvetica o Segoe UI, y mejor suavizado | Pendiente |
 | 2026-12-05 | 0.1 | Arranque | Sigue apareciendo el texto "Kubuntu..." al arrancar (falta concretar en qué pantalla) | Pendiente |
 | 2026-12-05 | 0.1 | LibreOffice | Sigue sin la interfaz de pestañas: el ajuste de Ondalia no se aplica | Pendiente |
 | 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | Aparecen dos iconos "Instalar Ondalia OS" en el escritorio | Pendiente |
