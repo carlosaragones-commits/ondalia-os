@@ -1,25 +1,35 @@
 #!/usr/bin/env bash
-# Aspecto moderno: iconos Papirus con carpetas en verde azulado, estilo de
-# ventanas Klassy (redondeado) y LibreOffice con pestañas e iconos Colibre.
+# Aspecto moderno: iconos Colloid en verde azulado, estilo de ventanas Klassy
+# (redondeado), LibreOffice con pestañas e iconos Colibre, y fuentes modernas
+# también en las webs.
 source /tmp/ondalia/hooks/lib.sh
 
 LNF=/usr/share/plasma/look-and-feel
 
-# --- Iconos: Papirus con carpetas del color de Ondalia ---
-install_available papirus-icon-theme
-if [[ -d /usr/share/icons/Papirus ]]; then
-    log "Carpetas de Papirus en verde azulado"
-    if wget -nv -O /usr/local/bin/papirus-folders \
-        https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-folders/master/papirus-folders; then
-        chmod 0755 /usr/local/bin/papirus-folders
-        papirus-folders -C teal --theme Papirus || warn "No se pudo cambiar el color de las carpetas"
-        papirus-folders -C teal --theme Papirus-Dark || true
-        rm -f /usr/local/bin/papirus-folders
-    else
-        warn "No se pudo descargar papirus-folders; las carpetas quedan en azul"
+# --- Iconos: Colloid en verde azulado (Papirus como respaldo) ---
+# Colloid no está en los repositorios de Ubuntu: se instala desde su proyecto.
+install_available git
+ICON_LIGHT=""
+ICON_DARK=""
+TMP_ICONS=$(mktemp -d)
+if git clone -q --depth 1 https://github.com/vinceliuice/Colloid-icon-theme.git "$TMP_ICONS/colloid" &&
+    (cd "$TMP_ICONS/colloid" && ./install.sh -d /usr/share/icons -s default -t teal -p) &&
+    [[ -d /usr/share/icons/Colloid-Teal ]]; then
+    log "Iconos Colloid (verde azulado) instalados"
+    ICON_LIGHT=Colloid-Teal
+    ICON_DARK=Colloid-Teal-Dark
+else
+    warn "No se pudo instalar Colloid; se usa Papirus"
+    install_available papirus-icon-theme
+    if [[ -d /usr/share/icons/Papirus ]]; then
+        ICON_LIGHT=Papirus
+        ICON_DARK=Papirus-Dark
     fi
-    sed -i 's/^Theme=.*/Theme=Papirus/' /etc/xdg/kdeglobals "$LNF/org.ondalia.desktop/contents/defaults"
-    sed -i 's/^Theme=.*/Theme=Papirus-Dark/' "$LNF/org.ondalia.oscuro.desktop/contents/defaults"
+fi
+rm -rf "$TMP_ICONS"
+if [[ -n $ICON_LIGHT ]]; then
+    sed -i "s/^Theme=.*/Theme=$ICON_LIGHT/" /etc/xdg/kdeglobals "$LNF/org.ondalia.desktop/contents/defaults"
+    sed -i "s/^Theme=.*/Theme=$ICON_DARK/" "$LNF/org.ondalia.oscuro.desktop/contents/defaults"
 fi
 
 # --- Estilo de ventanas y aplicaciones: Klassy (se compila desde su código) ---
@@ -73,6 +83,7 @@ rm -f /tmp/ondalia-manual-antes
 install_available libreoffice-style-colibre libreoffice-kf6
 if [[ -d /usr/lib/libreoffice/share/registry ]]; then
     log "LibreOffice con pestañas e iconos Colibre"
+    # La interfaz se elige en ToolbarMode/Applications/<App>/Active (notebookbar.ui = pestañas).
     cat >/usr/lib/libreoffice/share/registry/ondalia.xcd <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oor="http://openoffice.org/2001/registry">
@@ -83,10 +94,12 @@ if [[ -d /usr/lib/libreoffice/share/registry ]]; then
     </node>
   </oor:component-data>
   <oor:component-data oor:name="ToolbarMode" oor:package="org.openoffice.Office.UI">
-    <prop oor:name="ActiveWriter" oor:op="fuse"><value>notebookbar.ui</value></prop>
-    <prop oor:name="ActiveCalc" oor:op="fuse"><value>notebookbar.ui</value></prop>
-    <prop oor:name="ActiveImpress" oor:op="fuse"><value>notebookbar.ui</value></prop>
-    <prop oor:name="ActiveDraw" oor:op="fuse"><value>notebookbar.ui</value></prop>
+    <node oor:name="Applications">
+      <node oor:name="Writer"><prop oor:name="Active" oor:op="fuse"><value>notebookbar.ui</value></prop></node>
+      <node oor:name="Calc"><prop oor:name="Active" oor:op="fuse"><value>notebookbar.ui</value></prop></node>
+      <node oor:name="Impress"><prop oor:name="Active" oor:op="fuse"><value>notebookbar.ui</value></prop></node>
+      <node oor:name="Draw"><prop oor:name="Active" oor:op="fuse"><value>notebookbar.ui</value></prop></node>
+    </node>
   </oor:component-data>
 </oor:data>
 EOF
@@ -106,3 +119,49 @@ MenuBar=Disabled
 IconSize=64
 PreviewSize=64
 EOF
+
+# --- Fuentes: modernas por defecto, también en las páginas web ---
+# Las webs piden fuentes de Windows o Mac (Arial, Helvetica, Georgia, Segoe UI...).
+# Sin esto, Firefox las sustituye por DejaVu, que da aspecto de "Linux antiguo".
+install_available fonts-inter fonts-noto-core fonts-croscore fonts-crosextra-carlito fonts-crosextra-caladea
+cat >/etc/fonts/conf.d/56-ondalia.conf <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<!-- Ondalia OS: fuentes por defecto y equivalentes de las fuentes de Windows y Mac -->
+<fontconfig>
+  <!-- Suavizado nítido, como en Windows -->
+  <match target="font">
+    <edit name="antialias" mode="assign"><bool>true</bool></edit>
+    <edit name="hinting" mode="assign"><bool>true</bool></edit>
+    <edit name="hintstyle" mode="assign"><const>hintslight</const></edit>
+    <edit name="rgba" mode="assign"><const>rgb</const></edit>
+    <edit name="lcdfilter" mode="assign"><const>lcddefault</const></edit>
+  </match>
+
+  <!-- Familias genéricas -->
+  <alias><family>sans-serif</family><prefer><family>Inter</family><family>Noto Sans</family></prefer></alias>
+  <alias><family>serif</family><prefer><family>Noto Serif</family></prefer></alias>
+  <alias><family>monospace</family><prefer><family>JetBrains Mono</family><family>Noto Sans Mono</family></prefer></alias>
+  <alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias>
+
+  <!-- Fuentes de sistema de Windows y Mac: Inter -->
+  <alias binding="same"><family>Segoe UI</family><accept><family>Inter</family></accept></alias>
+  <alias binding="same"><family>-apple-system</family><accept><family>Inter</family></accept></alias>
+  <alias binding="same"><family>BlinkMacSystemFont</family><accept><family>Inter</family></accept></alias>
+  <alias binding="same"><family>San Francisco</family><accept><family>Inter</family></accept></alias>
+  <alias binding="same"><family>Helvetica Neue</family><accept><family>Inter</family></accept></alias>
+
+  <!-- Equivalentes con las mismas medidas, para que no se descoloquen las páginas -->
+  <alias binding="same"><family>Arial</family><accept><family>Arimo</family></accept></alias>
+  <alias binding="same"><family>Helvetica</family><accept><family>Arimo</family></accept></alias>
+  <alias binding="same"><family>Times New Roman</family><accept><family>Tinos</family></accept></alias>
+  <alias binding="same"><family>Times</family><accept><family>Tinos</family></accept></alias>
+  <alias binding="same"><family>Courier New</family><accept><family>Cousine</family></accept></alias>
+  <alias binding="same"><family>Calibri</family><accept><family>Carlito</family></accept></alias>
+  <alias binding="same"><family>Cambria</family><accept><family>Caladea</family></accept></alias>
+
+  <!-- Georgia (muy usada en prensa): serif moderna -->
+  <alias binding="same"><family>Georgia</family><accept><family>Noto Serif</family></accept></alias>
+</fontconfig>
+EOF
+fc-cache -f >/dev/null 2>&1 || true

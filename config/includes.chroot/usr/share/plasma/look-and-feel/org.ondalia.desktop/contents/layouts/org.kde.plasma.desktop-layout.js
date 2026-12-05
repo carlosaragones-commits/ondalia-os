@@ -20,10 +20,13 @@ var barra = new Panel;
 barra.location = "top";
 barra.height = 2 * Math.floor(gridUnit * 1.5 / 2);
 intenta(function () { barra.floating = false; });
+intenta(function () { barra.opacity = "translucent"; });
 
 var menu = barra.addWidget("org.kde.plasma.kickoff");
 menu.currentConfigGroup = ["General"];
 menu.writeConfig("icon", "/usr/share/pixmaps/ondalia-logo.svg");
+// Nombres como "Explorador de archivos (Dolphin)": descripción y, entre paréntesis, el programa.
+menu.writeConfig("appNameFormat", "3");
 
 barra.addWidget("org.kde.plasma.panelspacer");
 var reloj = barra.addWidget("org.kde.plasma.digitalclock");
@@ -41,13 +44,14 @@ intenta(function () { dock.alignment = "center"; });
 intenta(function () { dock.lengthMode = "fit"; });
 intenta(function () { dock.hiding = "dodgewindows"; });
 intenta(function () { dock.floating = true; });
+intenta(function () { dock.opacity = "translucent"; });
 
 var tareas = dock.addWidget("org.kde.plasma.icontasks");
 tareas.currentConfigGroup = ["General"];
 tareas.writeConfig("launchers", [
     "applications:firefox.desktop",
     "applications:org.kde.dolphin.desktop",
-    "applications:libreoffice-startcenter.desktop",
+    "applications:libreoffice-writer.desktop",
     "applications:vlc.desktop",
     "applications:org.kde.discover.desktop",
     "applications:systemsettings.desktop"

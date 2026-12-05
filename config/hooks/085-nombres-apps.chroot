@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Nombres de las aplicaciones al estilo "Explorador de archivos (Dolphin)".
+# El menú muestra la descripción (GenericName) y, entre paréntesis, el programa.
+# Para las aplicaciones principales se pone una descripción propia, más clara
+# para quien viene de Windows. Las copias van a /usr/local/share/applications,
+# que el sistema lee antes, así que las actualizaciones no las pisan.
+source /tmp/ondalia/hooks/lib.sh
+
+SRC=/usr/share/applications
+DST=/usr/local/share/applications
+mkdir -p "$DST"
+
+declare -A NOMBRES=(
+    [org.kde.dolphin.desktop]="Explorador de archivos"
+    [firefox.desktop]="Navegador web"
+    [org.kde.kwrite.desktop]="Editor de texto"
+    [vlc.desktop]="Reproductor de vídeo y música"
+    [org.kde.okular.desktop]="Visor de PDF y documentos"
+    [org.kde.gwenview.desktop]="Visor de imágenes"
+    [org.kde.spectacle.desktop]="Capturas de pantalla"
+    [org.kde.ark.desktop]="Archivos comprimidos"
+    [org.kde.kcalc.desktop]="Calculadora"
+    [org.kde.discover.desktop]="Tienda de aplicaciones"
+    [systemsettings.desktop]="Configuración del sistema"
+    [org.kde.konsole.desktop]="Terminal"
+    [org.kde.kdeconnect.app.desktop]="Conectar con el móvil"
+    [org.kde.skanpage.desktop]="Escáner"
+    [libreoffice-writer.desktop]="Procesador de textos"
+    [libreoffice-calc.desktop]="Hojas de cálculo"
+    [libreoffice-impress.desktop]="Presentaciones"
+    [libreoffice-startcenter.desktop]="Oficina"
+)
+
+for id in "${!NOMBRES[@]}"; do
+    [[ -f $SRC/$id ]] || { warn "No existe $id; se omite"; continue; }
+    nombre=${NOMBRES[$id]}
+    out="$DST/$id"
+    # Quita todas las descripciones (también las traducidas) y pone la nuestra.
+    sed -E '/^GenericName(\[[^]]*\])?=/d' "$SRC/$id" >"$out"
+    sed -i "0,/^\[Desktop Entry\]/s//[Desktop Entry]\nGenericName=$nombre/" "$out"
+    # Si se desinstala el programa, la copia no debe quedarse en el menú.
+    if ! grep -q '^TryExec=' "$out"; then
+        exe=$(sed -n 's/^Exec=//p' "$out" | head -n1 | awk '{
+            for (i = 1; i <= NF; i++) { if ($i == "env" || $i ~ /=/) continue; print $i; exit }
+        }')
+        [[ -n $exe ]] && sed -i "0,/^GenericName=.*/s//&\nTryExec=$exe/" "$out"
+    fi
+    log "$id -> $nombre"
+done
+chmod 0644 "$DST"/*.desktop 2>/dev/null || true
+update-desktop-database "$DST" 2>/dev/null || true

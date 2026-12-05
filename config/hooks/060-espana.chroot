@@ -26,25 +26,36 @@ AUTOFIRMA_URLS+=(
     "https://estaticos.redsara.es/comunes/autofirma/currentversion/AutoFirma_Linux_Debian.zip"
 )
 
+# Se descargan todos los enlaces encontrados y se instala la versión más alta
+# (la web oficial enlaza a la vez versiones antiguas y la actual).
 ok=0
+BEST_DEB=""
+BEST_VER=""
+n=0
+declare -A VISTO=()
 for url in "${AUTOFIRMA_URLS[@]}"; do
-    log "Descargando AutoFirma: $url"
-    if wget -nv -O "$TMP/autofirma.zip" "$url" && unzip -tq "$TMP/autofirma.zip" >/dev/null; then
-        ok=1
-        break
+    [[ -n ${VISTO[$url]:-} ]] && continue
+    VISTO[$url]=1
+    n=$((n + 1))
+    dir="$TMP/c$n"
+    mkdir -p "$dir"
+    log "Probando AutoFirma: $url"
+    wget -nv -O "$dir/autofirma.zip" "$url" || continue
+    unzip -q -o "$dir/autofirma.zip" -d "$dir" 2>/dev/null || continue
+    deb=$(find "$dir" -iname 'autofirma*.deb' | head -n1)
+    [[ -n $deb ]] || continue
+    ver=$(dpkg-deb -f "$deb" Version 2>/dev/null) || continue
+    log "  versión $ver"
+    if [[ -z $BEST_VER ]] || dpkg --compare-versions "$ver" gt "$BEST_VER"; then
+        BEST_VER=$ver
+        BEST_DEB=$deb
     fi
 done
 
-if ((ok)); then
-    unzip -q -o "$TMP/autofirma.zip" -d "$TMP"
-    DEB=$(find "$TMP" -iname 'autofirma*.deb' | head -n1)
-    if [[ -n $DEB ]]; then
-        apt_get install "$DEB"
-        log "AutoFirma instalada"
-    else
-        ok=0
-        warn "El ZIP de AutoFirma no contiene ningún .deb"
-    fi
+if [[ -n $BEST_DEB ]]; then
+    apt_get install "$BEST_DEB"
+    ok=1
+    log "AutoFirma $BEST_VER instalada"
 fi
 rm -rf "$TMP"
 

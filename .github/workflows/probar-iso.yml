@@ -70,7 +70,7 @@ jobs:
 
           Compilación probada: [$RUN](https://github.com/${{ github.repository }}/actions/runs/$RUN) · $(date -u +'%Y-%m-%d %H:%M UTC')
 
-          ## Resumen (una captura cada 15 segundos)
+          ## Resumen (cada 3 segundos durante el arranque y luego cada 15)
           ![Resumen](resumen.png)
 
           ## Última captura

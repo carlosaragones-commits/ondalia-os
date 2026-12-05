@@ -7,15 +7,15 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 | Fecha | Versión | Dónde | Problema | Estado |
 | --- | --- | --- | --- | --- |
-| 2026-12-05 | 0.1 (USB, PC real) | Rendimiento | La sesión en vivo desde el pen va lenta; falta saber si es por el USB o por drivers (comparar tras instalar en disco) | Pendiente |
-| 2026-12-05 | 0.1 (USB, PC real) | Firefox | Webs como elpais.com y marca.com se ven con aspecto de fuentes antiguas. Probable causa: las fuentes de sustitución por defecto (DejaVu, Liberation) y el suavizado del texto. Idea: fuentes modernas por defecto (Inter, Noto), equivalentes de Georgia, Helvetica o Segoe UI, y mejor suavizado | Pendiente |
-| 2026-12-05 | 0.1 | Arranque | Sigue apareciendo el texto "Kubuntu..." al arrancar (falta concretar en qué pantalla) | Pendiente |
-| 2026-12-05 | 0.1 | LibreOffice | Sigue sin la interfaz de pestañas: el ajuste de Ondalia no se aplica | Pendiente |
-| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | Aparecen dos iconos "Instalar Ondalia OS" en el escritorio | Pendiente |
-| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | En el escritorio quedan los iconos de Kubuntu "HOW-TO Guides" y otro enlace web | Pendiente |
-| 2026-12-04 | 0.1 (prueba en QEMU) | Primer inicio | Se abre el "Centro de bienvenida" de KDE con su mascota Konqi, no uno de Ondalia | Pendiente |
-| 2026-12-04 | 0.1 (prueba en QEMU) | Dock | El tercer icono (LibreOffice) sale como un documento genérico | Pendiente |
-| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | La pantalla se oscurece a los 5 minutos sin tocar nada | Pendiente |
+| 2026-12-05 | 0.1 (USB, PC real) | Rendimiento | La sesión en vivo desde el pen va lenta; falta saber si es por el USB o por drivers (comparar tras instalar en disco) | En parte: nueva opción "Probar Ondalia OS en memoria (más rápido)" en el menú de arranque; falta comparar tras instalar |
+| 2026-12-05 | 0.1 (USB, PC real) | Firefox | Webs como elpais.com y marca.com se ven con aspecto de fuentes antiguas. Probable causa: las fuentes de sustitución por defecto (DejaVu, Liberation) y el suavizado del texto. Idea: fuentes modernas por defecto (Inter, Noto), equivalentes de Georgia, Helvetica o Segoe UI, y mejor suavizado | Hecho: Inter y Noto por defecto, equivalentes de Arial, Helvetica, Georgia, Segoe UI y Times, y suavizado nítido |
+| 2026-12-05 | 0.1 | Arranque | Sigue apareciendo el texto "Kubuntu..." al arrancar (falta concretar en qué pantalla) | Hecho (a confirmar): el arranque se regenera después de cambiar el nombre; la prueba automática hace capturas cada 3 s para verlo |
+| 2026-12-05 | 0.1 | LibreOffice | Sigue sin la interfaz de pestañas: el ajuste de Ondalia no se aplica | Hecho: se cambiaba un ajuste equivocado; el correcto (Applications/Writer/Active) se ha comprobado con LibreOffice |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | Aparecen dos iconos "Instalar Ondalia OS" en el escritorio | Hecho: queda uno solo |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | En el escritorio quedan los iconos de Kubuntu "HOW-TO Guides" y otro enlace web | Hecho: se quitan al entrar en la sesión en vivo |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Primer inicio | Se abre el "Centro de bienvenida" de KDE con su mascota Konqi, no uno de Ondalia | Hecho: se quita hasta tener el asistente propio |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Dock | El tercer icono (LibreOffice) sale como un documento genérico | Hecho: el dock abre directamente el procesador de textos |
+| 2026-12-04 | 0.1 (prueba en QEMU) | Sesión en vivo | La pantalla se oscurece a los 5 minutos sin tocar nada | Hecho: en la sesión en vivo no se oscurece, apaga ni bloquea |
 | 2026-11-20 | 0.1 (compilación 44700436087) | Sesión en vivo | Tras la pantalla de arranque queda una pantalla negra con el puntero y no llega al escritorio. Causa: el sustituto de la pantalla de Kubuntu no cerraba el kwin provisional | Hecho: ahora lo cierra, como hacía el original |
 | 2026-11-20 | 0.1 | Arranque en vivo | Se queda en la consola `(initramfs)`: al regenerar el initrd se pierde la orden `boot=casper` | Hecho: se añade `boot=casper` al menú de arranque |
 | 2026-11-20 | 0.1 | Sistema | Se presenta como "Kubuntu 26.04" | Hecho: os-release, lsb-release e issue dicen "Ondalia OS 0.1" |
@@ -23,20 +23,20 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 | 2026-11-20 | 0.1 | Instalador | Diapositivas, enlaces y nombres de Kubuntu | Hecho: diapositivas propias de Ondalia y enlaces al proyecto |
 | 2026-11-20 | 0.1 | Menú de arranque (GRUB) | "gráficos básicos" se ve como "gr?ficos b?sicos": la fuente de GRUB no tiene tildes | Hecho: ahora dice "modo grafico seguro", sin tildes |
 | 2026-11-20 | 0.1 | Menú de arranque (GRUB) | La entrada "OEM install (for manufacturers)" sale en inglés | Hecho: "Instalacion OEM (para fabricantes)" |
-| 2026-11-20 | 0.1 | Menú de arranque (GRUB) | El texto de ayuda de abajo ("Use the ↑ and ↓ keys…") sale en inglés | Pendiente |
-| 2026-11-20 | 0.1 | AutoFirma | Se instala la 1.8.3 en lugar de la 1.9 actual: la web oficial enlaza ambas | Pendiente |
+| 2026-11-20 | 0.1 | Menú de arranque (GRUB) | El texto de ayuda de abajo ("Use the ↑ and ↓ keys…") sale en inglés | Hecho: menú de arranque con tema propio y textos en español con tildes |
+| 2026-11-20 | 0.1 | AutoFirma | Se instala la 1.8.3 en lugar de la 1.9 actual: la web oficial enlaza ambas | Hecho: se descargan todas y se instala la versión más alta |
 
 ## Próxima versión (0.2)
 
-- [ ] Nombres de las apps en menú, dock y buscador con el formato "Función (Programa)": descripción de KDE para todas y nombre propio para las principales (Explorador de archivos, Navegador, Editor de texto...)
-- [ ] Los iconos (Papirus) siguen sin convencer, sobre todo en Dolphin: buscar otro tema de iconos
+- [x] Nombres de las apps en menú, dock y buscador con el formato "Función (Programa)": descripción de KDE para todas y nombre propio para las principales (Explorador de archivos, Navegador, Editor de texto...)
+- [x] Los iconos (Papirus) siguen sin convencer: cambiados a Colloid en verde azulado (pendiente de valorar)
 - [x] Prueba automática: cada ISO se arranca en una máquina virtual y las capturas quedan en la rama [capturas](https://github.com/carlosaragones-commits/ondalia-os/tree/capturas)
-- [ ] Barra superior y dock algo translúcidos, con desenfoque del fondo
-- [x] Aspecto más moderno de Dolphin y del sistema: iconos Papirus con carpetas en verde azulado y estilo Klassy (pendiente de probar)
-- [ ] LibreOffice con pestañas tipo cinta, iconos Colibre e integración con Plasma (las pestañas no se aplican; ver fallos)
-- [ ] Menú de arranque con aspecto de Ondalia: fondo azul, logo y tipografía con tildes (tema de GRUB)
-- [ ] Texto de ayuda del menú de arranque en español
-- [ ] Elegir siempre la versión más reciente de AutoFirma
+- [x] Barra superior y dock algo translúcidos, con desenfoque del fondo (pendiente de valorar)
+- [x] Estilo de ventanas Klassy (redondeado)
+- [x] LibreOffice con pestañas tipo cinta, iconos Colibre e integración con Plasma
+- [x] Menú de arranque con aspecto de Ondalia: fondo azul, logo y tipografía con tildes (tema de GRUB)
+- [x] Texto de ayuda del menú de arranque en español
+- [x] Elegir siempre la versión más reciente de AutoFirma
 - [ ] Revisar todo lo que salga al probar la 0.1 en VirtualBox y en un PC real
 
 ## Más adelante

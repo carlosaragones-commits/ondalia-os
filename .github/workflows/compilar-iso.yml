@@ -37,7 +37,7 @@ jobs:
       - name: Instalar herramientas
         run: |
           sudo apt-get update
-          sudo apt-get install -y wget xorriso squashfs-tools rsync librsvg2-bin
+          sudo apt-get install -y wget xorriso squashfs-tools rsync librsvg2-bin grub-common
 
       - name: Compilar la ISO
         run: |

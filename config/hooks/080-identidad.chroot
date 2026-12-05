@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Identidad visual de Ondalia: aspecto de Plasma, arranque, inicio de sesión
-# e instalador. Debe ir al final porque regenera el initramfs.
+# e instalador.
 source /tmp/ondalia/hooks/lib.sh
 
 install_available plymouth plymouth-label fonts-inter
@@ -93,6 +93,5 @@ fi
 { grep -l 'Kubuntu' /usr/share/applications/*calamares*.desktop /etc/skel/Desktop/*.desktop 2>/dev/null || true; } |
     xargs -r sed -i "s/Kubuntu/$DISTRO_NAME/g"
 
-# --- Regenerar el initramfs con el nuevo tema de arranque ---
-log "Regenerando initramfs"
-update-initramfs -u -k all
+# El initramfs se regenera al final (095-initramfs), cuando el sistema ya se
+# llama Ondalia: así la pantalla de arranque no muestra el nombre de Kubuntu.

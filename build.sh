@@ -10,7 +10,7 @@
 #
 # Uso:  sudo ./build.sh
 #       sudo FAST_TEST=1 ./build.sh   (solo regenera la ISO, sin personalizar)
-# Necesita: wget xorriso squashfs-tools rsync librsvg2-bin y unos 25 GB libres.
+# Necesita: wget xorriso squashfs-tools rsync librsvg2-bin grub-common python3 y unos 25 GB libres.
 
 set -Eeuo pipefail
 
@@ -205,8 +205,10 @@ update_boot_files() {
     cp "$CHROOT/boot/vmlinuz-$kver" "$ISO_DIR/casper/vmlinuz"
     cp "$CHROOT/boot/initrd.img-$kver" "$ISO_DIR/casper/initrd"
 
-    # Menú de arranque en español y con el nombre de Ondalia.
-    # Sin tildes ni eñes: la fuente de GRUB las muestra como "?".
+    # Menú de arranque: tema de Ondalia, en español y con tildes (la fuente del
+    # tema las incluye), más una entrada para cargar el sistema en memoria.
+    install_grub_theme
+
     # boot=casper: el initrd original de Kubuntu lo trae dentro, pero el que
     # se regenera en el chroot no, y sin él no arranca la sesión en vivo.
     local cfg
@@ -215,17 +217,92 @@ update_boot_files() {
         sed -i \
             -e "s/Try or Install Kubuntu/Probar o instalar $DISTRO_NAME/g" \
             -e "s/Kubuntu/$DISTRO_NAME/g" \
-            -e "s/safe graphics/modo grafico seguro/g" \
-            -e "s/OEM install (for manufacturers)/Instalacion OEM (para fabricantes)/g" \
+            -e "s/(safe graphics)/(modo gráfico seguro)/g" \
+            -e "s/OEM install (for manufacturers)/Instalación OEM (para fabricantes)/g" \
+            -e "s/Boot from next volume/Arrancar desde el siguiente disco/g" \
+            -e "s/UEFI Firmware Settings/Configuración de la UEFI/g" \
             -e "/linux.*casper/ s|---| locale=$DEFAULT_LOCALE keyboard-configuration/layoutcode=$DEFAULT_KEYMAP ---|" \
             -e "/linux.*casper/ { /boot=casper/! s|\(/casper/[^ ]*vmlinuz\)|\1 boot=casper| }" \
             "$cfg"
+        grub_cfg_extras "$cfg"
     done
 
     if [[ -d $ISO_DIR/.disk ]]; then
         printf '%s %s "%s" - amd64 (%s)\n' "$DISTRO_NAME" "$VERSION" "$CODENAME" "$(date +%Y%m%d)" \
             >"$ISO_DIR/.disk/info"
     fi
+}
+
+install_grub_theme() {
+    local theme="$ISO_DIR/boot/grub/themes/ondalia" font size
+    GRUB_THEME_OK=0
+    if ! command -v grub-mkfont >/dev/null; then
+        printf '\033[1;33mAviso: falta grub-mkfont (paquete grub-common); el menú de arranque queda sin tema.\033[0m\n'
+        return
+    fi
+    font=$(find "$CHROOT/usr/share/fonts" -name 'Inter-Regular.*' | head -n1)
+    [[ -n $font ]] || font=$(find "$CHROOT/usr/share/fonts" -name 'DejaVuSans.ttf' | head -n1)
+    [[ -n $font ]] || { printf 'Aviso: no hay fuente para el menú de arranque\n'; return; }
+
+    mkdir -p "$theme"
+    cp branding/grub/theme.txt branding/grub/sel_*.png "$theme/"
+    rsvg-convert -w 1920 -h 1080 branding/wallpaper-dark.svg -o "$theme/fondo.png"
+    rsvg-convert -w 128 -h 128 branding/logo-mono-light.svg -o "$theme/logo.png"
+    for size in 16 22 28; do
+        grub-mkfont -n Ondalia -s "$size" -o "$theme/ondalia-$size.pf2" "$font" 2>/dev/null
+    done
+
+    # Traducción de los textos propios de GRUB.
+    local mo
+    mo=$(find "$CHROOT/usr/share/locale/es" "$CHROOT/usr/share/locale-langpack/es" \
+        -name grub.mo 2>/dev/null | head -n1)
+    if [[ -n $mo ]]; then
+        mkdir -p "$ISO_DIR/boot/grub/locale"
+        cp "$mo" "$ISO_DIR/boot/grub/locale/es.mo"
+    fi
+    GRUB_THEME_OK=1
+}
+
+# Añade el tema y una entrada "en memoria" (toram) al menú de arranque.
+grub_cfg_extras() {
+    python3 - "$1" "$DISTRO_NAME" "${GRUB_THEME_OK:-0}" <<'EOF'
+import sys, re
+path, name, theme_ok = sys.argv[1], sys.argv[2], sys.argv[3] == "1"
+text = open(path, encoding="utf-8").read()
+lines = text.splitlines(keepends=True)
+
+# Entrada "en memoria": copia de la primera entrada con toram.
+first = next((i for i, l in enumerate(lines) if l.lstrip().startswith("menuentry")), None)
+if first is not None and "toram" not in text:
+    end = first
+    while end < len(lines) and lines[end].strip() != "}":
+        end += 1
+    block = lines[first:end + 1]
+    copy = []
+    for l in block:
+        if l.lstrip().startswith("menuentry"):
+            l = re.sub(r'"[^"]*"', f'"Probar {name} en memoria (más rápido)"', l, count=1)
+        if re.match(r"\s*linux", l) and "---" in l:
+            l = l.replace("---", "toram ---", 1)
+        copy.append(l)
+    lines[end + 1:end + 1] = copy
+
+if theme_ok and "themes/ondalia" not in text:
+    head = [
+        "# Tema de Ondalia OS\n",
+        "insmod all_video\n", "insmod gfxterm\n", "insmod png\n",
+        "set gfxmode=auto\n", "terminal_output gfxterm\n",
+        "loadfont /boot/grub/themes/ondalia/ondalia-16.pf2\n",
+        "loadfont /boot/grub/themes/ondalia/ondalia-22.pf2\n",
+        "loadfont /boot/grub/themes/ondalia/ondalia-28.pf2\n",
+        "set locale_dir=/boot/grub/locale\n", "set lang=es\n",
+        "set theme=/boot/grub/themes/ondalia/theme.txt\n", "export theme\n", "\n",
+    ]
+    first = next((i for i, l in enumerate(lines) if l.lstrip().startswith("menuentry")), len(lines))
+    lines[first:first] = head
+
+open(path, "w", encoding="utf-8").write("".join(lines))
+EOF
 }
 
 build_squashfs() {

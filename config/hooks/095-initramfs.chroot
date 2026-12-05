@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Último paso: regenerar el initramfs con el tema de arranque de Ondalia y con
+# el nombre del sistema ya cambiado (os-release), para que al arrancar no
+# aparezca "Kubuntu" en ningún texto.
+source /tmp/ondalia/hooks/lib.sh
+
+log "Regenerando initramfs"
+update-initramfs -u -k all
+
+# Informe: archivos de configuración que aún mencionan Kubuntu (solo para revisar).
+log "Archivos que todavía mencionan Kubuntu (para revisar):"
+grep -rIl --exclude='*.kubuntu' 'Kubuntu' /etc /usr/share/plymouth /usr/share/initramfs-tools \
+    /usr/share/sddm /usr/lib/os-release 2>/dev/null | head -n 40 | sed 's/^/     /' || true

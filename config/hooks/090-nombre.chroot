@@ -58,6 +58,11 @@ replace_file /etc/issue.net <<EOF
 $DISTRO_NAME $VERSION
 EOF
 
+# Versión en "Acerca de este sistema".
+if [[ -f /etc/xdg/kcm-about-distrorc ]]; then
+    sed -i "s/^Version=.*/Version=$VERSION (basada en Kubuntu $UBUNTU_VERSION_ID LTS)/" /etc/xdg/kcm-about-distrorc
+fi
+
 # Icono "ondalia-logo" para quien lo pida por nombre (LOGO de os-release).
 install -D -m 0644 /usr/share/pixmaps/ondalia-logo.svg \
     /usr/share/icons/hicolor/scalable/apps/ondalia-logo.svg
@@ -75,13 +80,54 @@ fi
 log "Sesión en vivo sin la pantalla de Kubuntu"
 replace_file /usr/bin/kubuntu-installer-prompt 0755 <<'EOF'
 #!/bin/sh
-# Ondalia OS: entra directamente al escritorio en vivo con el icono del instalador.
+# Ondalia OS: prepara el escritorio en vivo y entra directamente en Plasma.
 grep -qw 'boot=casper' /proc/cmdline || exit 0
 xdg-user-dirs-update 2>/dev/null || true
 DESKTOP_DIR=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Escritorio")
 mkdir -p "$DESKTOP_DIR"
-cp /usr/share/applications/kubuntu-calamares.desktop "$DESKTOP_DIR/instalar-ondalia.desktop"
+
+# Un solo icono en el escritorio: "Instalar Ondalia OS". Se quitan los
+# accesos que deja Kubuntu (guías, enlaces web) y los duplicados.
+INSTALLER=""
+for f in "$HOME"/Desktop/*.desktop "$HOME"/Escritorio/*.desktop; do
+    [ -e "$f" ] || continue
+    if [ -z "$INSTALLER" ] && grep -q '^Exec=.*calamares' "$f"; then
+        INSTALLER=1
+        mv -f "$f" "$DESKTOP_DIR/instalar-ondalia.desktop" 2>/dev/null || true
+    else
+        rm -f "$f"
+    fi
+done
+if [ -z "$INSTALLER" ]; then
+    cp /usr/share/applications/kubuntu-calamares.desktop "$DESKTOP_DIR/instalar-ondalia.desktop"
+fi
 chmod +x "$DESKTOP_DIR/instalar-ondalia.desktop"
+
+# En la sesión en vivo la pantalla no se oscurece, no se apaga ni se bloquea.
+mkdir -p "$HOME/.config"
+cat >"$HOME/.config/powerdevilrc" <<'CFG'
+[AC][Display]
+DimDisplayIdleTimeoutSec=-1
+DimDisplayWhenIdle=false
+TurnOffDisplayIdleTimeoutSec=-1
+TurnOffDisplayWhenIdle=false
+
+[AC][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[Battery][Display]
+DimDisplayWhenIdle=false
+TurnOffDisplayWhenIdle=false
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=0
+CFG
+cat >"$HOME/.config/kscreenlockerrc" <<'CFG'
+[Daemon]
+Autolock=false
+LockOnResume=false
+CFG
+
 # Igual que el original: al terminar cierra el kwin provisional para que
 # start-kubuntu-live-env pueda arrancar Plasma. Sin esto queda la pantalla
 # en negro con el puntero.

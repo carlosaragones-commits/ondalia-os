@@ -1,0 +1,63 @@
+# Tema del menú de arranque de Ondalia OS (GRUB).
+# Las fuentes "Ondalia Regular N" las genera build.sh con grub-mkfont a partir de Inter.
+desktop-image: "fondo.png"
+desktop-image-scale-method: "crop"
+title-text: ""
+message-font: "Ondalia Regular 16"
+message-color: "#CFE7EE"
+terminal-font: "Ondalia Regular 16"
+
++ image {
+    left = 50%-64
+    top = 12%
+    file = "logo.png"
+}
+
++ label {
+    left = 0
+    top = 12%+140
+    width = 100%
+    align = "center"
+    text = "Ondalia OS"
+    font = "Ondalia Regular 28"
+    color = "#FFFFFF"
+}
+
++ boot_menu {
+    left = 16%
+    top = 40%
+    width = 68%
+    height = 36%
+    item_font = "Ondalia Regular 22"
+    item_color = "#B9D3DC"
+    selected_item_font = "Ondalia Regular 22"
+    selected_item_color = "#FFFFFF"
+    selected_item_pixmap_style = "sel_*.png"
+    item_height = 44
+    item_padding = 16
+    item_spacing = 6
+    icon_width = 0
+    icon_height = 0
+    scrollbar = false
+}
+
++ label {
+    left = 0
+    top = 86%
+    width = 100%
+    align = "center"
+    text = "Usa las flechas para elegir y pulsa Intro"
+    font = "Ondalia Regular 16"
+    color = "#93A3B4"
+}
+
++ label {
+    id = "__timeout__"
+    left = 0
+    top = 90%
+    width = 100%
+    align = "center"
+    text = "Arranca solo en %d segundos"
+    font = "Ondalia Regular 16"
+    color = "#4DD0E1"
+}

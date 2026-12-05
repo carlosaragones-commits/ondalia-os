@@ -45,17 +45,22 @@ monitor "screendump $TMP/menu.ppm"
 convert "$TMP/menu.ppm" "$OUT/00-menu-arranque.png"
 monitor "sendkey ret"
 
+# Capturas cada 3 s durante el arranque (para ver textos que pasan rápido)
+# y luego cada INTERVALO segundos.
 n=1
-for ((t = INTERVALO; t <= DURACION; t += INTERVALO)); do
-    sleep "$INTERVALO"
-    printf -v name '%02d-%03ds' "$n" "$t"
+t=0
+while ((t < DURACION)); do
+    if ((t < 75)); then paso=3; else paso=$INTERVALO; fi
+    sleep "$paso"
+    t=$((t + paso))
+    printf -v name '%03d-%03ds' "$n" "$t"
     monitor "screendump $TMP/shot.ppm" || break
     convert "$TMP/shot.ppm" "$OUT/$name.png"
     n=$((n + 1))
 done
 
 # Hoja resumen con todas las capturas.
-montage "$OUT"/[0-9]*.png -tile 6x -geometry 320x180+4+4 -background '#0F1B2A' "$OUT/resumen.png"
+montage "$OUT"/[0-9]*.png -tile 8x -geometry 320x180+4+4 -background '#0F1B2A' "$OUT/resumen.png"
 
 # Comprobación sencilla: la última captura debe tener contenido (un escritorio
 # tiene miles de colores; una pantalla negra o una consola, muy pocos).
