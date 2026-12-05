@@ -37,13 +37,13 @@ for id in "${!NOMBRES[@]}"; do
     out="$DST/$id"
     # Quita todas las descripciones (también las traducidas) y pone la nuestra.
     sed -E '/^GenericName(\[[^]]*\])?=/d' "$SRC/$id" >"$out"
-    sed -i "0,/^\[Desktop Entry\]/s//[Desktop Entry]\nGenericName=$nombre/" "$out"
+    sed -i "0,/^\[Desktop Entry\]/s|^\[Desktop Entry\]|&\nGenericName=$nombre|" "$out"
     # Si se desinstala el programa, la copia no debe quedarse en el menú.
     if ! grep -q '^TryExec=' "$out"; then
         exe=$(sed -n 's/^Exec=//p' "$out" | head -n1 | awk '{
             for (i = 1; i <= NF; i++) { if ($i == "env" || $i ~ /=/) continue; print $i; exit }
         }')
-        [[ -n $exe ]] && sed -i "0,/^GenericName=.*/s//&\nTryExec=$exe/" "$out"
+        [[ -n $exe ]] && sed -i "0,/^GenericName=.*/s|^GenericName=.*|&\nTryExec=$exe|" "$out"
     fi
     log "$id -> $nombre"
 done
