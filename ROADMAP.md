@@ -24,6 +24,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 
 ## Próxima versión (0.2)
 
+- [ ] Los iconos (Papirus) siguen sin convencer, sobre todo en Dolphin: buscar otro tema de iconos
 - [x] Prueba automática: cada ISO se arranca en una máquina virtual y las capturas quedan en la rama [capturas](https://github.com/carlosaragones-commits/ondalia-os/tree/capturas)
 - [ ] Barra superior y dock algo translúcidos, con desenfoque del fondo
 - [x] Aspecto más moderno de Dolphin y del sistema: iconos Papirus con carpetas en verde azulado y estilo Klassy (pendiente de probar)
