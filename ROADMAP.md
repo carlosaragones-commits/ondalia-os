@@ -42,6 +42,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 - [ ] Pantalla propia de bienvenida en la sesión en vivo ("Probar" o "Instalar", elegir idioma), en lugar de entrar directamente al escritorio
 
 - [ ] Asistente de bienvenida: "¿Vienes de Windows o de Mac?", modo claro u oscuro, apps recomendadas, Steam
+- [ ] Idea (inspirada en Zorin OS): que el asistente ofrezca varias distribuciones de escritorio con un clic, "como Windows" (barra abajo con menú de inicio), "como Mac" (la actual, con dock) y una propia de Ondalia, sin perder la identidad visual (ola, colores, coral) para no parecerse a elementary OS
 - [ ] Lanzador de programas de Windows: doble clic en un .exe para abrirlo con Bottles
 - [ ] Importador de certificados .p12/.pfx para Firefox y AutoFirma
 - [ ] Centro de ayuda sin conexión, con guía de trámites online
