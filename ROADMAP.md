@@ -41,6 +41,7 @@ Estados: **Hecho** (corregido en el código, entra en la próxima ISO), **Pendie
 - [x] Texto de ayuda del menú de arranque en español
 - [x] Elegir siempre la versión más reciente de AutoFirma
 - [ ] Revisar todo lo que salga al probar la 0.1 en VirtualBox y en un PC real
+- [ ] Cambiar el icono de "Instalar Ondalia OS" (ahora sale el de la tienda de apps con una flecha): usar uno propio con la ola de Ondalia
 - [ ] AutoFirma más integrada y rápida:
     - Instalar Java 21 (la versión que espera AutoFirma) y que solo AutoFirma la use, para quitar el aviso de versión
     - Estilo de ventanas del sistema y texto suavizado solo para AutoFirma
